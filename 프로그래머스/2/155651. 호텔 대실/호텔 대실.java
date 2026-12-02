@@ -1,26 +1,34 @@
 import java.util.*;
 class Solution {
     public int solution(String[][] book_time) {
+        int answer = 0;
+        
         Arrays.sort(book_time, (a, b) -> {
-            return a[0].compareTo(b[0]);
+           return a[0].compareTo(b[0]); 
         });
         
-        PriorityQueue<Integer> pq = new PriorityQueue<>();
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> {
+            return Integer.compare(a[1], b[1]);
+        });
         
         for(String[] book : book_time) {
-            String[] startTm = book[0].split(":");
-            String[] endTm = book[1].split(":");
+            String[] strStart = book[0].split(":");
+            String[] strEnd = book[1].split(":");
             
-            int start = Integer.parseInt(startTm[0]) * 60 + Integer.parseInt(startTm[1]);
-            int end = Integer.parseInt(endTm[0]) * 60 + Integer.parseInt(endTm[1]);
+            int startTm = Integer.parseInt(strStart[0])*60+Integer.parseInt(strStart[1]);
+            int endTm = Integer.parseInt(strEnd[0])*60+Integer.parseInt(strEnd[1]);
             
-            if (!pq.isEmpty() && pq.peek() <= start) {
-                pq.poll();
+            if (!pq.isEmpty()){
+                int[] check = pq.poll();
+
+                if (check[1] > startTm) {
+                    pq.offer(check);
+
+                }
             }
             
-            pq.offer(end+10);
+            pq.offer(new int[]{startTm, endTm+10});
         }
-            
         
         return pq.size();
     }
