@@ -9,16 +9,20 @@ class Solution {
             map.put(want[i], number[i]);
         }
         
+        HashMap<String, Integer> tmp = new HashMap<>();
+            
+        for(int idx = 0 ; idx < 9 ; idx++) {
+            tmp.put(discount[idx], tmp.getOrDefault(discount[idx], 0) + 1);
+        }
+        
         for (int i = 0 ; i <= discount.length - 10 ; i++) {
-            HashMap<String, Integer> tmp = new HashMap<>();
+            tmp.put(discount[i+9], tmp.getOrDefault(discount[i+9], 0) + 1);
             
-            for(int j = 0 ; j < 10 ; j++) {
-                tmp.put(discount[i+j], tmp.getOrDefault(discount[i+j], 0) + 1);
-            }
-            
-            if(check(map, tmp)) {
+            if (check(map, tmp)) {
                 answer++;
             }
+            
+            tmp.put(discount[i], tmp.get(discount[i]) - 1);
         }
         
         return answer;
