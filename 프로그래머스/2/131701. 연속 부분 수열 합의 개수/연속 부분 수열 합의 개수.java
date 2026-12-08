@@ -3,21 +3,13 @@ class Solution {
     public int solution(int[] elements) {
         HashSet<Integer> set = new HashSet<>();
         
-        int sum = 0;
-        for (int i = 0 ; i < elements.length ; i++) {
-            set.add(elements[i]);
-            sum += elements[i];
-        }
-        
-        set.add(sum);
-        
-        for(int i = 1 ; i < elements.length - 1 ; i++) {
-            for (int cnt = 0 ; cnt < elements.length ; cnt++) {
-                int tmp = elements[cnt];
-                for (int j = cnt + 1 ; j <= i + cnt ; j++) {
-                    tmp += elements[j%elements.length];
-                }
-                set.add(tmp);
+        for (int start = 0 ; start < elements.length ; start++) {
+            int sum = 0;
+            
+            for (int length = 1 ; length <= elements.length ; length++) {
+                int idx = (start+length - 1) % elements.length;
+                sum += elements[idx];
+                set.add(sum);
             }
         }
         
