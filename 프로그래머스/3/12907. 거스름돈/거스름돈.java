@@ -1,4 +1,3 @@
-import java.util.*;
 class Solution {
     public int solution(int n, int[] money) {
         int[] dp = new int[n+1];
