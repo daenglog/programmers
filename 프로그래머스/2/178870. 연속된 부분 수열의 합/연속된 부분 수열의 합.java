@@ -2,30 +2,22 @@ class Solution {
     public int[] solution(int[] sequence, int k) {
         int[] answer = {-1, 1000000};
         
-        int first = 0; int second = 0;
-        
-        int tmp = 0; int len = answer[1] - answer[0];
-        while (first < sequence.length && second < sequence.length) {
-            if (first == second) {
-                tmp = sequence[first];
-            } else {
-                tmp += sequence[second];
+        int left = 0; 
+        int sum = 0;
+    
+        for (int right = 0 ; right < sequence.length && left < sequence.length ; right++) {
+            sum += sequence[right];
+            
+            while (sum > k && left < right) {
+                sum -= sequence[left];
+                left++;
             }
             
-            if (tmp < k) {
-                second++;
-            } else if (tmp > k) { 
-                tmp -= sequence[first];
-                tmp -= sequence[second];
-                first++;
-            } else {
-                if (answer[1] - answer[0] > second - first) {
-                    answer[0] = first;
-                    answer[1] = second;
+            if (sum == k) {
+                if (answer[1] - answer[0] > right - left) {
+                    answer[0] = left;
+                    answer[1] = right;
                 }
-                tmp -= sequence[first];
-                tmp -= sequence[second];
-                first++;
             }
         }
         
