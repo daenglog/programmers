@@ -8,11 +8,7 @@ class Solution {
         
         for (int m : money) {
             for (int i = m ; i <= n ; i++) {
-                if (m == 1) {
-                    dp[i]++;
-                } else {
-                    dp[i] = (dp[i] + dp[i-m]) % 1000000007;
-                }
+                dp[i] = (dp[i] + dp[i-m]) % 1000000007;
             }
         }
         
