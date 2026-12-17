@@ -1,46 +1,34 @@
 import java.util.*;
-
 class Solution {
     public int[] solution(String[] gems) {
-        int[] answer = {-1, 100002};
-        
-        
+        int[] result = {-1, gems.length};
         HashSet<String> set = new HashSet<>();
+        
         for (String gem : gems) {
             set.add(gem);
         }
         
         int left = 0; int right = 0;
         HashMap<String, Integer> map = new HashMap<>();
-        map.put(gems[0], 1);
-        
-        while (left < gems.length && right < gems.length) {
-            if (check(map, set.size())) {  
-                if (answer[1] - answer[0] > right - left) {
-                    answer[0] = left + 1;
-                    answer[1] = right + 1;
+        for (; right < gems.length ; right++) {
+            map.put(gems[right], map.getOrDefault(gems[right], 0) + 1);
+            
+            if (map.size() == set.size()) {
+                while(map.get(gems[left]) > 1) {
+                    map.put(gems[left], map.get(gems[left]) - 1);
+                    left++;
                 }
                 
-                map.put(gems[left], map.get(gems[left]) - 1);
-                
-                if (map.get(gems[left]) == 0) {
-                    map.remove(gems[left]);
+                if(result[1] - result[0] > right - left) {
+                    result[0] = left;
+                    result[1] = right;
                 }
-                
-                left++;
-            } else {
-                right++;
-                
-                if (right < gems.length)
-                    map.put(gems[right], map.getOrDefault(gems[right], 0) + 1);
             }
         }
         
+        result[0]++;
+        result[1]++;
         
-        return answer;
-    }
-    
-    boolean check(Map<String, Integer> map, int size) {
-        return map.size() == size;
+        return result;
     }
 }
