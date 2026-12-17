@@ -1,13 +1,11 @@
 class Solution {
     public long solution(int a, int b, int[] g, int[] s, int[] w, int[] t) {
-        long answer = -1;
-        
-        long left = 1; long right = 400_000_000_000_000L;
+        long left = 0; long right = 400_000_000_000_000L;
         
         while (left <= right) {
             long mid = (left + right) / 2;
             
-            if (check(mid, a, b, g, s, w, t)) {
+            if (check(a, b, g, s, w, t, mid)) {
                 right = mid - 1;
             } else {
                 left = mid + 1;
@@ -17,29 +15,21 @@ class Solution {
         return left;
     }
     
-    boolean check (long mid, int a, int b, int[] g, int[] s, int[] w, int[] t) {
+    boolean check(int a, int b, int[] g, int[] s, int[] w, int[] t, long mid) {
         long G = 0;
         long S = 0;
         long GS = 0;
-        
+
         for (int i = 0 ; i < g.length ; i++) {
-            long cnt = mid / (t[i]*2);
+            if (mid < t[i]) continue;
             
-            if (mid % (t[i] * 2) >= t[i]) {
-                cnt += 1;
-            }
+            long capacity = mid / (t[i]*2) + ((mid % (t[i]*2)) / t[i]);
             
-            if (cnt == 0) continue;
-            
-            G += Math.min(w[i] * cnt, g[i]);
-            S += Math.min(w[i] * cnt, s[i]);
-            GS += Math.min(w[i] * cnt, g[i] + s[i]);
+            G += Math.min(g[i], w[i]*capacity);
+            S += Math.min(s[i], w[i]*capacity);
+            GS += Math.min(g[i] + s[i], w[i]*capacity);
         }
         
-        if (G >= a && S >= b && GS >= a+b) {
-            return true;
-        }
-        
-        return false;
+        return G>=a && S>=b && GS >= a+b;
     }
 }
