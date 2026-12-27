@@ -1,14 +1,11 @@
 import java.util.*;
 class Solution {
     HashMap<Integer, ArrayList<int[]>> map = new HashMap<>();
-    
     public int[] solution(int n, int[][] paths, int[] gates, int[] summits) {
-        int[] answer = {n+1, Integer.MAX_VALUE};
+        int[] answer = {n+1, 10000001};
         
-        for(int[] path : paths) {
-            int i = path[0];
-            int j = path[1];
-            int w = path[2];
+        for (int[] path : paths) {
+            int i = path[0]; int j = path[1]; int w = path[2];
             
             ArrayList<int[]> iList = map.getOrDefault(i, new ArrayList<>());
             ArrayList<int[]> jList = map.getOrDefault(j, new ArrayList<>());
@@ -25,7 +22,7 @@ class Solution {
             set.add(summit);
         
         int[] res = dijkstra(gates, n, set);
-
+        
         for (int summit : summits) {
             if (answer[1] > res[summit]) {
                 answer[0] = summit;
@@ -45,26 +42,29 @@ class Solution {
         
         int[] dist = new int[n+1];
         Arrays.fill(dist, Integer.MAX_VALUE);
+        dist[0] = 0;
         
         for (int gate : gates) {
             pq.offer(new int[]{gate, 0});
-            dist[gate] = 0;  
+            dist[gate] = 0;
         }
         
         while (!pq.isEmpty()) {
             int[] now = pq.poll();
-            int node = now[0]; int worth = now[1];
+            int node = now[0];
+            int cost = now[1];
             
-            if (dist[node] < worth) continue;
+            if (dist[node] < cost) continue;
             
             if (set.contains(node)) continue;
             
-            for(int[] next : map.get(node)) {
-                int node2 = next[0];
-                int worth2 = next[1];
-                if (dist[node2] > Math.max(worth, worth2)) {
-                    dist[node2] = Math.max(worth, worth2);
-                    pq.offer(new int[]{node2, dist[node2]});
+            for (int[] next : map.get(node)) {
+                int nextNode = next[0];
+                int nextCost = next[1];
+                
+                if (dist[nextNode] > Math.max(cost, nextCost)) {
+                    dist[nextNode] = Math.max(cost, nextCost);
+                    pq.offer(new int[]{nextNode, dist[nextNode]});
                 }
             }
         }
