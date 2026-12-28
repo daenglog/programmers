@@ -2,25 +2,36 @@ class Solution {
     public int solution(String s) {
         int answer = 0;
 
-        for (int i = 0 ; i < s.length() ; i++) {
-            answer = Math.max(answer, expand(s, i, i));      // 홀수 길이
-            answer = Math.max(answer, expand(s, i, i + 1));  // 짝수 길이
+        char[] arr = s.toCharArray();
+        
+        for (int i = 0 ; i < arr.length ; i++) {
+            answer = Math.max(answer, pelindrom(arr, i));
         }
         
         return answer;
     }
     
-    int expand(String s, int left, int right) {
-        int maxLength = 0;
-        
-        while (left >= 0 && right < s.length()
-              && s.charAt(left) == s.charAt(right)) {
-            maxLength = Math.max(maxLength, right - left + 1);
-
-            left--;
-            right++;
+    int pelindrom(char[] arr, int idx) {
+        // 짝수개
+        int even = 0;
+        for (int i = 0 ; idx-i>=0 && idx+1+i < arr.length ; i++) {
+            if (arr[idx-i] == arr[idx+1+i]) {
+                even += 2;
+            } else {
+                break;
+            }
         }
         
-        return maxLength;
+        // 홀수개
+        int odd = 1;
+        for (int i = 1 ; idx-i>=0 && idx+i < arr.length ; i++) {
+            if (arr[idx-i] == arr[idx+i]) {
+                odd += 2;
+            } else {
+                break;
+            }
+        }
+        
+        return Math.max(even, odd);
     }
 }
