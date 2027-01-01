@@ -1,10 +1,11 @@
 import java.util.*;
 class Solution {
     HashMap<Integer, ArrayList<int[]>> map = new HashMap<>();
+    
     public int[] solution(int n, int[][] paths, int[] gates, int[] summits) {
-        int[] answer = {n+1, 10000001};
+        int[] answer = {50001, 10000001};
         
-        for (int[] path : paths) {
+        for(int[] path : paths) {
             int i = path[0]; int j = path[1]; int w = path[2];
             
             ArrayList<int[]> iList = map.getOrDefault(i, new ArrayList<>());
@@ -17,54 +18,54 @@ class Solution {
             map.put(j, jList);
         }
         
-        HashSet<Integer> set = new HashSet<>();
-        for (int summit : summits)
-            set.add(summit);
+        int[] res = dijkstra(n, gates, summits);
         
-        int[] res = dijkstra(gates, n, set);
-        
-        for (int summit : summits) {
-            if (answer[1] > res[summit]) {
-                answer[0] = summit;
-                answer[1] = res[summit];
-            } else if (answer[1] == res[summit]) {
-                answer[0] = Math.min(answer[0], summit);
+        for (int i : summits) {
+            if (res[i] < answer[1]) {
+                answer[0] = i;
+                answer[1] = res[i];
+            } else if (res[i] == answer[1]) {
+                answer[0] = Math.min(answer[0], i);
             }
         }
         
         return answer;
     }
     
-    int[] dijkstra(int[] gates, int n, HashSet<Integer> set) {
+    int[] dijkstra(int n, int[] gates, int[] summits) {
+        boolean[] checkSummits = new boolean[n+1];
+        
+        for (int summit : summits) {
+            checkSummits[summit] = true;
+        }
+        
         PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> {
             return Integer.compare(a[1], b[1]);
         });
         
         int[] dist = new int[n+1];
         Arrays.fill(dist, Integer.MAX_VALUE);
-        dist[0] = 0;
         
+        dist[0] = 0;
         for (int gate : gates) {
-            pq.offer(new int[]{gate, 0});
             dist[gate] = 0;
+            pq.offer(new int[]{gate, 0});
         }
         
         while (!pq.isEmpty()) {
             int[] now = pq.poll();
-            int node = now[0];
-            int cost = now[1];
+            int node = now[0]; int cost = now[1];
             
             if (dist[node] < cost) continue;
-            
-            if (set.contains(node)) continue;
+            if (checkSummits[node]) continue;
             
             for (int[] next : map.get(node)) {
-                int nextNode = next[0];
-                int nextCost = next[1];
+                int newNode = next[0];
+                int newCost = next[1];
                 
-                if (dist[nextNode] > Math.max(cost, nextCost)) {
-                    dist[nextNode] = Math.max(cost, nextCost);
-                    pq.offer(new int[]{nextNode, dist[nextNode]});
+                if (dist[newNode] > Math.max(newCost, cost)) {
+                    dist[newNode] = Math.max(newCost, cost);
+                    pq.offer(new int[]{newNode, dist[newNode]});
                 }
             }
         }
